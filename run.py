@@ -547,7 +547,7 @@ def account_login():
         bss_worksheet = open_worksheet("base_set_shadowless")
         # Exit if we had an API error
         if not (login_worksheet and bss_worksheet):
-            display_welcome_banner()
+            return display_welcome_banner()
 
         # Find the row their username is on and
         # return the corresponding password
@@ -609,14 +609,14 @@ def create_account():
     # Get new user details, if API err, return to home
     username = get_valid_username()
     if username == 1:
-        display_welcome_banner()
+        return display_welcome_banner()
 
     print_styled_msg("Username available\n", "green")
     password = get_valid_password()
 
     phone_num = get_valid_phone_num()
     if phone_num == 1:
-        display_welcome_banner()
+        return display_welcome_banner()
 
     print_center_string("Creating Account ....\n")
 
@@ -624,7 +624,7 @@ def create_account():
     bss_worksheet = open_worksheet("base_set_shadowless")
     # Exit if we had an API error
     if not (login_worksheet and bss_worksheet):
-        display_welcome_banner()
+        return display_welcome_banner()
 
     # Store user account details
     account_details = [username, password, phone_num]
@@ -685,7 +685,7 @@ def reset_password():
         login_worksheet = open_worksheet("login")
         # Exit if we had an API error
         if not (login_worksheet):
-            display_welcome_banner()
+            return display_welcome_banner()
 
         # Find the row their phone number is on and
         # return the corresponding username
@@ -708,7 +708,7 @@ def reset_password():
         print_styled_msg("The phone number entered is not associated "
                          "with an account\n", "red")
     else:
-        display_welcome_banner()
+        return display_welcome_banner()
 
     # Return to login menu or try again
     select_from_avail_options(reset_password, "Reset password again")
