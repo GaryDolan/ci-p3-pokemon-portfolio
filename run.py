@@ -547,7 +547,7 @@ def account_login():
         bss_worksheet = open_worksheet("base_set_shadowless")
         # Exit if we had an API error
         if not (login_worksheet and bss_worksheet):
-            display_welcome_banner()
+            return display_welcome_banner()
 
         # Find the row their username is on and
         # return the corresponding password
@@ -624,7 +624,7 @@ def create_account():
     bss_worksheet = open_worksheet("base_set_shadowless")
     # Exit if we had an API error
     if not (login_worksheet and bss_worksheet):
-        display_welcome_banner()
+        return display_welcome_banner()
 
     # Store user account details
     account_details = [username, password, phone_num]
@@ -685,7 +685,7 @@ def reset_password():
         login_worksheet = open_worksheet("login")
         # Exit if we had an API error
         if not (login_worksheet):
-            display_welcome_banner()
+            return display_welcome_banner()
 
         # Find the row their phone number is on and
         # return the corresponding username
